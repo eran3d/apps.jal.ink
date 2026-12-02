@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Gedeeld deck · Flitskaart</title>
+  <meta name="description" content="Iemand deelde een deck met flashcards. Open het in Flitskaart, of download de app.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0B0B10">
+  <meta name="apple-itunes-app" content="app-id=6811622812">
+  <meta property="og:title" content="Een gedeeld deck in Flitskaart">
+  <meta property="og:description" content="Open het deck in Flitskaart en oefen de kaarten.">
+  <meta property="og:image" content="https://apps.jal.ink/flitskaart/og.png">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=3">
+  <style>
+    .deck { max-width: 640px; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 32px) var(--gutter) calc(env(safe-area-inset-bottom) + 48px); }
+    .deck .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; margin-bottom: 40px; }
+    .deck h1 { font-size: clamp(34px, 8vw, 52px); overflow-wrap: anywhere; }
+    .deck .meta { margin-top: 10px; color: var(--ink-3); font-family: var(--mono); font-size: 14px; }
+    .deck .lead { margin-top: 18px; color: var(--ink-2); }
+    .deck .ctas { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
+    .deck .ctas .btn { justify-content: center; }
+    .deck .hint { margin-top: 10px; color: var(--ink-3); font-size: 14px; text-align: center; }
+    .cards { margin-top: 36px; border: 1px solid var(--border); border-radius: 16px; background: var(--card); overflow: hidden; }
+    .cards ol { list-style: none; margin: 0; padding: 0; }
+    .cards li { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 12px 18px; border-top: 1px solid var(--border); }
+    .cards li:first-child { border-top: 0; }
+    .cards span { overflow-wrap: anywhere; }
+    .cards span + span { color: var(--ink-2); }
+    .cards .more { padding: 12px 18px; color: var(--ink-3); border-top: 1px solid var(--border); font-size: 15px; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main class="deck">
+    <a class="brand" href="../">
+      <img src="../img/icon.png" alt="" width="34" height="34">
+      <span>Flitskaart</span>
+    </a>
+
+    <p class="eyebrow"><span class="pip"></span><span data-t="eyebrow">Gedeeld deck</span></p>
+    <h1 id="name" data-t="fallbackTitle">Een deck voor jou</h1>
+    <p class="meta" id="meta" hidden></p>
+    <p class="lead" id="lead" data-t="lead">Iemand deelde een deck met flashcards. Met Flitskaart oefen je het slim: elke kaart komt terug net voordat je hem vergeet.</p>
+
+    <div class="ctas">
+      <a class="btn btn-primary" id="download" href="https://apps.apple.com/nl/app/flitskaart/id6811622812" data-t="download">Download Flitskaart</a>
+      <a class="btn btn-ghost" id="open" href="flitskaart://deck" data-t="open" hidden>Open in Flitskaart</a>
+    </div>
+    <p class="hint" id="hint" data-t="hint" hidden>Heb je de app al? Open het deck daarmee.</p>
+
+    <section class="cards" id="cards" hidden>
+      <ol id="list"></ol>
+    </section>
+  </main>
+
+  <script>
+    // Een andere deck-link in hetzelfde tabblad: opnieuw beginnen.
+    window.addEventListener('hashchange', () => location.reload());
+    (function () {
+      const nl = (navigator.language || 'nl').toLowerCase().startsWith('nl');
+      const t = nl ? {} : {
+        eyebrow: 'Shared deck',
+        fallbackTitle: 'A deck for you',
+        lead: 'Someone shared a deck of flashcards with you. Flitskaart helps you practise it smartly: each card comes back just before you forget it.',
+        download: 'Download Flitskaart',
+        open: 'Open in Flitskaart',
+        hint: 'Already have the app? Open the deck with it.',
+        broken: 'This link does not contain a readable deck. Ask for the deck again, or download Flitskaart and make your own.'
+      };
+      if (!nl) {
+        document.documentElement.lang = 'en';
+        document.querySelectorAll('[data-t]').forEach(el => { if (t[el.dataset.t]) el.textContent = t[el.dataset.t]; });
+        document.getElementById('download').href = 'https://apps.apple.com/app/flitskaart/id6811622812';
+      }
+      const cardCount = n => nl ? (n === 1 ? '1 kaart' : n + ' kaarten') : (n === 1 ? '1 card' : n + ' cards');
+      const broken = () => {
+        document.getElementById('lead').textContent = t.broken || 'Deze link bevat geen leesbaar deck. Vraag het deck opnieuw, of download Flitskaart en maak je eigen kaarten.';
+      };
+
+      const payload = location.hash.slice(1);
+      if (!payload) { broken(); return; }
+
+      // Zelfde vorm als DeckLink in de app: base64url van raw deflate van compacte JSON.
+      const open = document.getElementById('open');
+      open.href = 'flitskaart://deck#' + payload;
+      open.hidden = false;
+      document.getElementById('hint').hidden = false;
+
+      async function decode() {
+        const base64 = payload.replace(/-/g, '+').replace(/_/g, '/');
+        const bytes = Uint8Array.from(atob(base64 + '='.repeat((4 - base64.length % 4) % 4)), c => c.charCodeAt(0));
+        const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+        return JSON.parse(await new Response(stream).text());
+      }
+
+      if (!('DecompressionStream' in window)) return;
+      decode().then(deck => {
+        if (!deck || typeof deck.n !== 'string' || !Array.isArray(deck.x)) throw new Error('geen deck');
+        document.getElementById('name').textContent = deck.n || (t.fallbackTitle || 'Een deck voor jou');
+        document.title = (deck.n || 'Deck') + ' · Flitskaart';
+        const meta = document.getElementById('meta');
+        meta.textContent = cardCount(deck.x.length);
+        meta.hidden = false;
+        const list = document.getElementById('list');
+        const shown = deck.x.slice(0, 50);
+        for (const card of shown) {
+          const li = document.createElement('li');
+          for (const side of [card[0], card[1]]) {
+            const span = document.createElement('span');
+            span.textContent = String(side ?? '');
+            li.appendChild(span);
+          }
+          list.appendChild(li);
+        }
+        if (deck.x.length > shown.length) {
+          const more = document.createElement('div');
+          more.className = 'more';
+          const rest = deck.x.length - shown.length;
+          more.textContent = nl ? 'en nog ' + rest + ' meer in de app' : 'and ' + rest + ' more in the app';
+          document.getElementById('cards').appendChild(more);
+        }
+        document.getElementById('cards').hidden = deck.x.length === 0;
+      }).catch(() => {
+        open.hidden = true;
+        document.getElementById('hint').hidden = true;
+        broken();
+      });
+    })();
+  </script>
+</body>
+</html>
