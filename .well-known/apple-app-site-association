@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["478NCZQX8F.ink.jal.flitskaart"],
+        "components": [
+          { "/": "/flitskaart/deck", "comment": "Gedeeld deck (#307)" },
+          { "/": "/flitskaart/deck/*", "comment": "Gedeeld deck (#307)" }
+        ]
+      }
+    ]
+  }
+}
