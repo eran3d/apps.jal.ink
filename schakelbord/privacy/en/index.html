@@ -47,14 +47,17 @@
         when it is linked. On a child's device also a push token, so the app can send a notification.</li>
       <li><strong>Sign in with Apple:</strong> the ID that Apple provides. Schakelbord does not ask Apple for your name
         or email address.</li>
+      <li><strong>Photo as proof:</strong> when a parent turns on "Photo as proof" for a switch, the child takes a photo
+        with the camera when switching it on. Only the family can see that photo. A photo from the photo library can't
+        be used.</li>
       <li><strong>Consent:</strong> the moment the parent agreed to this policy.</li>
     </ul>
     <p>What does not go to the server: the apps you choose for Screen Time. Apple only gives the app an unreadable
-      reference for those, and it stays on the device. Schakelbord does not read location, contacts, photos or the use
-      of other apps.</p>
+      reference for those, and it stays on the device. Schakelbord does not read location, contacts, your photo
+      library or the use of other apps.</p>
 
     <h2>Where</h2>
-    <p>The data is stored with Google Firebase. The database (Cloud Firestore) and the functions (Cloud Functions) run
+    <p>The data is stored with Google Firebase. The database (Cloud Firestore), the photos (Cloud Storage) and the functions (Cloud Functions) run
       in the europe-west4 region, in the Netherlands. Sign-in (Firebase Authentication) and notifications (Firebase
       Cloud Messaging) are Google services that are not tied to one region. App Check uses Apple's App Attest to check
       that requests come from the real app; no data about you or your family is sent with it.</p>
@@ -70,6 +73,7 @@
     <h2>How long</h2>
     <ul>
       <li>Progress (which switch was on when) is removed after 60 days.</li>
+      <li>Photos as proof are removed after 7 days.</li>
       <li>Invitations to link a device expire after 24 hours and are then cleaned up.</li>
       <li>Everything else stays as long as your family exists.</li>
     </ul>

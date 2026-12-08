@@ -47,14 +47,17 @@
         wanneer het gekoppeld is. Op een kindtoestel ook een pushtoken, zodat de app een melding kan sturen.</li>
       <li><strong>Inloggen met Apple:</strong> de ID die Apple meegeeft. Schakelbord vraagt Apple niet om je naam of
         e-mailadres.</li>
+      <li><strong>Foto als bewijs:</strong> zet een ouder bij een schakelaar "Foto als bewijs" aan, dan maakt het kind
+        bij het aanzetten een foto met de camera. Die foto ziet alleen het gezin. Een foto uit de fotobibliotheek kan
+        niet.</li>
       <li><strong>Akkoord:</strong> het moment waarop de ouder akkoord ging met dit beleid.</li>
     </ul>
     <p>Wat niet naar de server gaat: de apps die je voor Schermtijd kiest. Apple geeft de app daarvoor alleen een
-      onleesbare verwijzing, en die blijft op het toestel. Schakelbord leest geen locatie, contacten, foto's of
-      gebruik van andere apps.</p>
+      onleesbare verwijzing, en die blijft op het toestel. Schakelbord leest geen locatie, contacten, je
+      fotobibliotheek of gebruik van andere apps.</p>
 
     <h2>Waar</h2>
-    <p>De gegevens staan bij Google Firebase. De database (Cloud Firestore) en de functies (Cloud Functions) draaien in
+    <p>De gegevens staan bij Google Firebase. De database (Cloud Firestore), de foto's (Cloud Storage) en de functies (Cloud Functions) draaien in
       de regio europe-west4, in Nederland. Inloggen (Firebase Authentication) en meldingen (Firebase Cloud Messaging)
       zijn diensten van Google die niet aan één regio vastzitten. App Check controleert met App Attest van Apple dat
       verzoeken van de echte app komen; daarbij gaan geen gegevens over jou of je gezin mee.</p>
@@ -70,6 +73,7 @@
     <h2>Hoe lang</h2>
     <ul>
       <li>Standen (welke schakelaar wanneer aan stond) na 60 dagen.</li>
+      <li>Foto's als bewijs na 7 dagen.</li>
       <li>Uitnodigingen om een toestel te koppelen verlopen na 24 uur en worden daarna opgeruimd.</li>
       <li>De rest blijft zolang je gezin bestaat.</li>
     </ul>
