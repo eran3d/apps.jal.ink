@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Schakelbord · Privacy policy</title>
+<style>
+  :root { --bg:#EFF1F4; --fg:#2F3A49; --muted:#5C6673; --label:#7B8593; --link:#3A6EA5; --line:#D8DDE5; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1B1F26; --fg:#E6E9EE; --muted:#AEB6C2; --label:#8A94A3; --link:#7FA8D6; --line:#2E343E; } }
+  body { background: var(--bg); color: var(--fg); font: 17px/1.55 -apple-system, system-ui, sans-serif; margin: 0; padding: 48px 16px; }
+  main { max-width: 640px; margin: 0 auto; }
+  h1 { font-weight: 300; letter-spacing: .02em; }
+  h2 { font-size: 15px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--label); margin-top: 2em; }
+  p, li { color: var(--muted); }
+  a { color: var(--link); }
+  nav { font-size: 15px; margin-bottom: 2em; }
+  footer { margin-top: 3em; padding-top: 1em; border-top: 1px solid var(--line); font-size: 14px; color: var(--label); }
+</style>
+</head>
+<body>
+<main>
+  <nav><a href="/">apps.jal.ink</a> · <a href="/schakelbord/support/en/">Support</a> · <a href="/schakelbord/privacy/" lang="nl">Nederlands</a></nav>
+    <h1>Privacy policy</h1>
+    <p class="datum">Updated 8 December 2026</p>
+
+    <p>Schakelbord is an app for families: routines as switches, a board in the kitchen and a planner for tests. This
+      policy explains what data the app keeps, where, for how long, and what you can do with it.</p>
+
+    <h2>In short</h2>
+    <ul>
+      <li>Only your family can see your family's data.</li>
+      <li>No ads and no tracking. Schakelbord doesn't measure how you use the app, and doesn't sell anything on.</li>
+      <li>A parent creates the family and agrees to this policy. Children take part through the parent.</li>
+      <li>You delete your family and all its data yourself, in the app.</li>
+    </ul>
+
+    <h2>What data</h2>
+    <ul>
+      <li><strong>Family members:</strong> the name you enter (a first name is enough), a colour and whether someone is
+        a parent or a child.</li>
+      <li><strong>Routines and progress:</strong> the switches per part of the day, which ones are on and when, and a
+        reset with the reason you choose.</li>
+      <li><strong>Planning:</strong> tests, study sessions, fixed moments, days off, things to bring and the screen
+        time per day.</li>
+      <li><strong>Devices:</strong> for each device an account ID, the kind of device (for example "iPad") and since
+        when it is linked. On a child's device also a push token, so the app can send a notification.</li>
+      <li><strong>Sign in with Apple:</strong> the ID that Apple provides. Schakelbord does not ask Apple for your name
+        or email address.</li>
+      <li><strong>Consent:</strong> the moment the parent agreed to this policy.</li>
+    </ul>
+    <p>What does not go to the server: the apps you choose for Screen Time. Apple only gives the app an unreadable
+      reference for those, and it stays on the device. Schakelbord does not read location, contacts, photos or the use
+      of other apps.</p>
+
+    <h2>Where</h2>
+    <p>The data is stored with Google Firebase. The database (Cloud Firestore) and the functions (Cloud Functions) run
+      in the europe-west4 region, in the Netherlands. Sign-in (Firebase Authentication) and notifications (Firebase
+      Cloud Messaging) are Google services that are not tied to one region. App Check uses Apple's App Attest to check
+      that requests come from the real app; no data about you or your family is sent with it.</p>
+    <p>Google processes the data on our behalf, under the data processing terms of Google Cloud and Firebase. The
+      Firebase components in the app also send Google technical diagnostic data about how those services work, not
+      linked to you.</p>
+
+    <h2>What for</h2>
+    <p>Only to make the app work: show your routines and planning on all your family's devices, unlock the screen
+      after the routine, and send a notification. The legal basis is the agreement with you as a user, and for your
+      children's data your consent as a parent.</p>
+
+    <h2>How long</h2>
+    <ul>
+      <li>Progress (which switch was on when) is removed after 60 days.</li>
+      <li>Invitations to link a device expire after 24 hours and are then cleaned up.</li>
+      <li>Everything else stays as long as your family exists.</li>
+    </ul>
+
+    <h2>Deleting</h2>
+    <p>A parent deletes the family in the app: Parent tab, Account section. All of the family's data is then removed,
+      including the accounts of the linked devices. You can also unlink a single device or remove a family member, in
+      the Parent tab.</p>
+
+    <h2>Children</h2>
+    <p>Children don't create an account or a family. A parent adds them and links their device with an invitation;
+      the child's device then gets an anonymous account. When creating the family, the parent agrees to this policy,
+      also on behalf of the children.</p>
+
+    <h2>Your rights</h2>
+    <p>You can view and change your data in the app, and delete it as described above. For a copy, a question or a
+      complaint, email <a href="mailto:eran@jal.ink">eran@jal.ink</a>. You can also file a complaint with the Dutch Data
+      Protection Authority, the <a href="https://autoriteitpersoonsgegevens.nl/en">Autoriteit Persoonsgegevens</a>.</p>
+
+    <h2>Changes</h2>
+    <p>If this policy changes, the new date is at the top.</p>
+  
+  <footer>Eran Jalink · <a href="mailto:eran@jal.ink">eran@jal.ink</a></footer>
+</main>
+</body>
+</html>

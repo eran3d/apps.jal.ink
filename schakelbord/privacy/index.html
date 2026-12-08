@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Schakelbord · Privacybeleid</title>
+<style>
+  :root { --bg:#EFF1F4; --fg:#2F3A49; --muted:#5C6673; --label:#7B8593; --link:#3A6EA5; --line:#D8DDE5; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1B1F26; --fg:#E6E9EE; --muted:#AEB6C2; --label:#8A94A3; --link:#7FA8D6; --line:#2E343E; } }
+  body { background: var(--bg); color: var(--fg); font: 17px/1.55 -apple-system, system-ui, sans-serif; margin: 0; padding: 48px 16px; }
+  main { max-width: 640px; margin: 0 auto; }
+  h1 { font-weight: 300; letter-spacing: .02em; }
+  h2 { font-size: 15px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--label); margin-top: 2em; }
+  p, li { color: var(--muted); }
+  a { color: var(--link); }
+  nav { font-size: 15px; margin-bottom: 2em; }
+  footer { margin-top: 3em; padding-top: 1em; border-top: 1px solid var(--line); font-size: 14px; color: var(--label); }
+</style>
+</head>
+<body>
+<main>
+  <nav><a href="/">apps.jal.ink</a> · <a href="/schakelbord/support/">Support</a> · <a href="/schakelbord/privacy/en/" lang="en">English</a></nav>
+    <h1>Privacybeleid</h1>
+    <p class="datum">Bijgewerkt op 8 december 2026</p>
+
+    <p>Schakelbord is een app voor gezinnen: routines als schakelaars, een bord in de keuken en een planning voor
+      toetsen. Dit beleid zegt welke gegevens de app bewaart, waar, hoe lang, en wat je ermee kunt.</p>
+
+    <h2>In het kort</h2>
+    <ul>
+      <li>Je ziet de gegevens van je gezin alleen binnen je gezin.</li>
+      <li>Geen advertenties en geen tracking. Schakelbord meet niet hoe je de app gebruikt, en verkoopt niets door.</li>
+      <li>Een ouder maakt het gezin en gaat akkoord met dit beleid. Kinderen doen mee via de ouder.</li>
+      <li>Je verwijdert je gezin en alle gegevens zelf in de app.</li>
+    </ul>
+
+    <h2>Welke gegevens</h2>
+    <ul>
+      <li><strong>Gezinsleden:</strong> de naam die je invult (een voornaam is genoeg), een kleur en of iemand ouder of
+        kind is.</li>
+      <li><strong>Routines en standen:</strong> de schakelaars per dagdeel, welke aan staan en wanneer, en een
+        terugzetting met de reden die je kiest.</li>
+      <li><strong>Planning:</strong> toetsen, leerblokken, vaste momenten, vrije dagen, spullen en de schermtijd per
+        dag.</li>
+      <li><strong>Toestellen:</strong> per toestel een account-ID, het soort toestel (bijvoorbeeld "iPad") en sinds
+        wanneer het gekoppeld is. Op een kindtoestel ook een pushtoken, zodat de app een melding kan sturen.</li>
+      <li><strong>Inloggen met Apple:</strong> de ID die Apple meegeeft. Schakelbord vraagt Apple niet om je naam of
+        e-mailadres.</li>
+      <li><strong>Akkoord:</strong> het moment waarop de ouder akkoord ging met dit beleid.</li>
+    </ul>
+    <p>Wat niet naar de server gaat: de apps die je voor Schermtijd kiest. Apple geeft de app daarvoor alleen een
+      onleesbare verwijzing, en die blijft op het toestel. Schakelbord leest geen locatie, contacten, foto's of
+      gebruik van andere apps.</p>
+
+    <h2>Waar</h2>
+    <p>De gegevens staan bij Google Firebase. De database (Cloud Firestore) en de functies (Cloud Functions) draaien in
+      de regio europe-west4, in Nederland. Inloggen (Firebase Authentication) en meldingen (Firebase Cloud Messaging)
+      zijn diensten van Google die niet aan één regio vastzitten. App Check controleert met App Attest van Apple dat
+      verzoeken van de echte app komen; daarbij gaan geen gegevens over jou of je gezin mee.</p>
+    <p>Google verwerkt de gegevens in onze opdracht, onder de verwerkersvoorwaarden van Google Cloud en Firebase. De
+      Firebase-onderdelen in de app sturen Google daarnaast technische diagnosegegevens over hoe die diensten werken,
+      niet gekoppeld aan jou.</p>
+
+    <h2>Waarvoor</h2>
+    <p>Alleen om de app te laten werken: je routines en planning op alle toestellen van je gezin tonen, het scherm
+      openen na de routine, en een melding sturen. De grondslag is de overeenkomst met jou als gebruiker, en voor de
+      gegevens van je kinderen jouw toestemming als ouder.</p>
+
+    <h2>Hoe lang</h2>
+    <ul>
+      <li>Standen (welke schakelaar wanneer aan stond) na 60 dagen.</li>
+      <li>Uitnodigingen om een toestel te koppelen verlopen na 24 uur en worden daarna opgeruimd.</li>
+      <li>De rest blijft zolang je gezin bestaat.</li>
+    </ul>
+
+    <h2>Verwijderen</h2>
+    <p>Een ouder verwijdert het gezin in de app: tabblad Ouder, sectie Account. Dan gaan alle gegevens van het gezin
+      weg, ook de accounts van de gekoppelde toestellen. Een toestel loskoppelen of een gezinslid verwijderen kan ook
+      los, in het tabblad Ouder.</p>
+
+    <h2>Kinderen</h2>
+    <p>Kinderen maken geen account en geen gezin. Een ouder voegt ze toe en koppelt hun toestel met een uitnodiging;
+      het kindtoestel krijgt dan een anoniem account. De ouder gaat bij het aanmaken van het gezin akkoord met dit
+      beleid, ook voor de kinderen.</p>
+
+    <h2>Je rechten</h2>
+    <p>Je kunt je gegevens inzien en aanpassen in de app, en ze verwijderen zoals hierboven. Voor een kopie, een vraag
+      of een klacht mail je naar <a href="mailto:eran@jal.ink">eran@jal.ink</a>. Je kunt ook een klacht indienen bij de
+      <a href="https://autoriteitpersoonsgegevens.nl">Autoriteit Persoonsgegevens</a>.</p>
+
+    <h2>Wijzigingen</h2>
+    <p>Verandert dit beleid, dan staat de nieuwe datum bovenaan.</p>
+  
+  <footer>Eran Jalink · <a href="mailto:eran@jal.ink">eran@jal.ink</a></footer>
+</main>
+</body>
+</html>
