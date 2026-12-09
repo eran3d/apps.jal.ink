@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Schakelbord: routine first, then the screen</title>
+  <meta name="description" content="Schakelbord is an app for iPhone and iPad that turns your family's routines into a row of switches. Once every switch is on, your child's apps unlock by themselves.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#241E3A">
+  <meta property="og:title" content="Schakelbord: routine first, then the screen">
+  <meta property="og:description" content="Routines for the whole family, as switches. The screen only unlocks once everything is done.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://apps.jal.ink/schakelbord/en/">
+  <meta property="og:image" content="https://apps.jal.ink/schakelbord/en/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="nl" href="https://apps.jal.ink/schakelbord/">
+  <link rel="alternate" hreflang="en" href="https://apps.jal.ink/schakelbord/en/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../styles.css?v=2">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="lock-dicht" viewBox="0 0 24 24"><path fill="currentColor" d="M7 10V7.5a5 5 0 0 1 10 0V10h.5A2.5 2.5 0 0 1 20 12.5v6a2.500 2.500 0 0 1-2.500 2.500h-11A2.500 2.500 0 0 1 4 18.500v-6A2.500 2.500 0 0 1 6.500 10H7Zm2 0h6V7.500a3 3 0 0 0-6 0V10Z"/></symbol>
+      <symbol id="lock-open" viewBox="0 0 24 24"><path fill="currentColor" d="M9 10h8.500A2.500 2.500 0 0 1 20 12.500v6a2.500 2.500 0 0 1-2.500 2.500h-11A2.500 2.500 0 0 1 4 18.500v-6A2.500 2.500 0 0 1 6.500 10H7V6.500a5 5 0 0 1 9.800-1.400 1 1 0 1 1-1.920.560A3 3 0 0 0 9 6.500V10Z"/></symbol>
+      <symbol id="apple" viewBox="0 0 24 24"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.200-1.800-3.100-2-3.700-2-1.600-.2-3.100.9-3.900.9-.8 0-2-.9-3.400-.9-1.700 0-3.300 1-4.200 2.600-1.800 3.100-.5 7.700 1.300 10.200.9 1.200 1.900 2.600 3.200 2.600 1.300-.1 1.800-.8 3.300-.8s2 .8 3.400.8c1.400 0 2.300-1.300 3.100-2.500 1-1.400 1.400-2.800 1.400-2.900 0 0-2.700-1-2.700-4.100zM13.900 5c.7-.9 1.200-2 1-3.200-1 0-2.300.7-3 1.600-.7.8-1.200 2-1.100 3.100 1.200.1 2.300-.6 3.100-1.500z"/></symbol>
+      <symbol id="merk" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#fff"/><rect x="12" y="22" width="40" height="20" rx="10" fill="#6C4FD8"/><circle cx="42" cy="32" r="7.200" fill="#fff"/></symbol>
+    </defs>
+  </svg>
+
+  <main>
+    <section class="hero" id="top">
+      <header class="nav">
+        <a class="brand" href="#top"><svg width="34" height="34" aria-hidden="true"><use href="#merk"/></svg><span>Schakelbord</span></a>
+        <nav class="nav-links" aria-label="Sections">
+          <a href="#ochtend">How it works</a>
+          <a href="#gezin">Who it's for</a>
+          <a href="#prijs">Price</a>
+          <a href="#vragen">Questions</a>
+        </nav>
+      </header>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1>Routine first, then the screen.</h1>
+          <p class="hero-sub">Schakelbord turns your family's routines into a row of switches. Once every switch is on, your child's apps unlock by themselves.</p>
+          <div class="hero-actions">
+            <span class="btn btn-light"><svg width="20" height="20" aria-hidden="true"><use href="#apple"/></svg>Coming soon to the App Store</span>
+            <a class="link-light" href="mailto:schakelbord@jal.ink?subject=Schakelbord%20beta&amp;body=Hi%20Eran%2C%0A%0AI%27d%20like%20to%20try%20Schakelbord.%20At%20home%20we%20use%3A%20">Want to try it now? Email for the beta</a>
+          </div>
+          <p class="hero-note">For iPhone and iPad. Free with one child.</p>
+        </div>
+
+        <div class="bord-kolom">
+        <div class="bord" data-ui id="bord">
+          <div class="bord-kop">
+            <div>
+              <p class="bord-titel">Good morning, Mila</p>
+              <p class="bord-datum">Morning · bike at 7:55</p>
+            </div>
+            <p class="bord-telling"><span id="telling">3 of 5</span> done</p>
+          </div>
+          <div class="bord-balk" aria-hidden="true"><i id="balk"></i></div>
+
+          <ul class="rijen">
+            <li><label><span>Got up</span><input class="sw" type="checkbox" role="switch" checked></label></li>
+            <li><label><span>Dressed</span><input class="sw" type="checkbox" role="switch" checked></label></li>
+            <li><label><span>Teeth brushed</span><input class="sw" type="checkbox" role="switch" checked></label></li>
+            <li><label><span>Bag packed</span><input class="sw" type="checkbox" role="switch"></label></li>
+            <li><label><span>Bike ready</span><input class="sw" type="checkbox" role="switch"></label></li>
+          </ul>
+
+          <div class="slot" aria-live="polite">
+            <span class="slot-icoon" aria-hidden="true">
+              <svg class="i-dicht" width="22" height="22"><use href="#lock-dicht"/></svg>
+              <svg class="i-open" width="22" height="22"><use href="#lock-open"/></svg>
+            </span>
+            <span class="slot-tekst">
+              <b class="t-dicht">Screen locked until everything's done</b>
+              <b class="t-open">Screen unlocked</b>
+              <small class="t-dicht" id="slot-rest">Still to do: bag packed and bike ready.</small>
+              <small class="t-open">Everything's done. The apps unlocked by themselves.</small>
+            </span>
+          </div>
+        </div>
+        <p class="hero-hint"><span class="t-dicht">Try it: flip the last switches.</span><span class="t-open">This is what your child sees too. <button type="button" id="opnieuw">Once more</button></span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sectie ochtend" id="ochtend">
+      <div class="ochtend-tekst reveal">
+        <h2>How a morning goes</h2>
+        <p>Mila is twelve and bikes to school at 7:55. Her apps stay locked until her eight switches are on. Nobody has to ask whether she brushed her teeth: the board shows it.</p>
+        <p>At half past six all the morning switches turn off again and the lock goes on, even when the app is closed.</p>
+      </div>
+      <div class="strook reveal">
+        <div class="strook-blad">
+          <p class="strook-kop">Tuesday, Mila's morning</p>
+          <h3>Before breakfast</h3>
+          <ul>
+            <li><span>Got up</span><i></i><b>6:30</b></li>
+            <li><span>Dressed</span><i></i><b>6:38</b></li>
+            <li><span>Socks on</span><i></i><b>6:39</b></li>
+            <li><span>Hair brushed</span><i></i><b>6:44</b></li>
+          </ul>
+          <h3>At the table</h3>
+          <ul>
+            <li><span>Had breakfast</span><i></i><b>7:05</b></li>
+            <li><span>Teeth brushed</span><i></i><b>7:12</b></li>
+          </ul>
+          <h3>At the door</h3>
+          <ul>
+            <li><span>Bag packed, gym and library</span><i></i><b>7:18</b></li>
+            <li><span>Bike ready</span><i></i><b>7:20</b></li>
+          </ul>
+          <p class="strook-slot"><span>All done, screen unlocked</span><b>7:20</b></p>
+        </div>
+        <svg class="strook-rand" viewBox="0 0 480 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H480L470 14L460 0L450 14L440 0L430 14L420 0L410 14L400 0L390 14L380 0L370 14L360 0L350 14L340 0L330 14L320 0L310 14L300 0L290 14L280 0L270 14L260 0L250 14L240 0L230 14L220 0L210 14L200 0L190 14L180 0L170 14L160 0L150 14L140 0L130 14L120 0L110 14L100 0L90 14L80 0L70 14L60 0L50 14L40 0L30 14L20 0L10 14L0 0Z"/></svg>
+      </div>
+    </section>
+
+    <section class="gezin" id="gezin">
+      <h2 class="reveal">One board for the whole family</h2>
+      <div class="vellen">
+        <article class="vel vel-1">
+          <div class="vel-tekst">
+            <h3>For your child</h3>
+            <p>Today as a list, or as big tiles for the youngest. For morning, afternoon and evening. When your child flips the last switch, the apps unlock right away.</p>
+          </div>
+          <div class="vel-beeld twee">
+            <img src="img/vandaag-lijst.jpg" width="780" height="1695" alt="Today as a list: Good morning Mila, 6 of 8 done, with the screen still locked at the bottom" loading="lazy">
+            <img src="img/vandaag-tegels.jpg" width="780" height="1695" alt="Today as tiles for Finn: Get dressed, Brush teeth and Breakfast are done" loading="lazy">
+          </div>
+        </article>
+        <article class="vel vel-2">
+          <div class="vel-tekst">
+            <h3>For you</h3>
+            <p>One overview shows who is done and what is still open. If something isn't right, you turn a switch back off with a reason. To be sure, ask for a photo as proof on a task.</p>
+          </div>
+          <div class="vel-beeld">
+            <img src="img/ouder.jpg" width="780" height="1695" alt="The Parent tab: Finn is done and his screen is unlocked, Mila has 2 switches to do" loading="lazy">
+          </div>
+        </article>
+        <article class="vel vel-3">
+          <div class="vel-tekst">
+            <h3>For test weeks</h3>
+            <p>Your child adds a test and spreads the studying over blocks. Each block shows up as a switch on its day, among the rest. The screen only unlocks once the block is done.</p>
+          </div>
+          <div class="vel-beeld">
+            <img src="img/toetsen.jpg" width="780" height="1695" alt="Tests: Biology in 3 days, French in 6 days and History in 10 days, each with study blocks" loading="lazy">
+          </div>
+        </article>
+        <article class="vel vel-4">
+          <div class="vel-tekst">
+            <h3>For the kitchen</h3>
+            <p>Set up an iPad as a kitchen board. The whole family is on it, with today's fixed moments. Anyone walking past sees how far everyone is.</p>
+          </div>
+          <div class="vel-beeld breed">
+            <img src="img/keukenbord.jpg" width="1800" height="1350" alt="The kitchen board on an iPad at 7:20: Daan, Sanne, Finn and Mila side by side, each with their switches" loading="lazy">
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="sectie kaart" id="inhoud">
+      <div class="kaart-blad reveal">
+        <svg class="kaart-rand boven" viewBox="0 0 480 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H480L470 14L460 0L450 14L440 0L430 14L420 0L410 14L400 0L390 14L380 0L370 14L360 0L350 14L340 0L330 14L320 0L310 14L300 0L290 14L280 0L270 14L260 0L250 14L240 0L230 14L220 0L210 14L200 0L190 14L180 0L170 14L160 0L150 14L140 0L130 14L120 0L110 14L100 0L90 14L80 0L70 14L60 0L50 14L40 0L30 14L20 0L10 14L0 0Z"/></svg>
+        <div class="kaart-binnen">
+          <h2>What's inside</h2>
+
+          <h3>Routines</h3>
+          <ul>
+            <li><div><span>Routines per part of the day</span><i></i><b>free</b></div><p>Morning, afternoon and evening, with templates to get started.</p></li>
+            <li><div><span>List or tiles</span><i></i><b>free</b></div><p>The view that fits each child.</p></li>
+            <li><div><span>Tests and study blocks</span><i></i><b>free</b></div><p>With a countdown to the test.</p></li>
+            <li><div><span>Streaks</span><i></i><b>free</b></div><p>How many days in a row you were ready on time.</p></li>
+            <li><div><span>Bonus tasks</span><i></i><b class="plus">Family</b></div><p>Extra tasks that earn your child screen time.</p></li>
+          </ul>
+
+          <h3>Screen</h3>
+          <ul>
+            <li><div><span>Lock with Screen Time</span><i></i><b>free</b></div><p>You choose which apps stay locked.</p></li>
+            <li><div><span>Extra time and days off</span><i></i><b>free</b></div><p>For a birthday or a sick day at home.</p></li>
+            <li><div><span>Daily budget</span><i></i><b>free</b></div><p>A maximum amount of screen time per day.</p></li>
+            <li><div><span>Photo as proof</span><i></i><b class="plus">Family</b></div><p>Your child takes a photo, you choose Looks good or Turn off.</p></li>
+          </ul>
+
+          <h3>Family</h3>
+          <ul>
+            <li><div><span>One child</span><i></i><b>free</b></div></li>
+            <li><div><span>More children</span><i></i><b class="plus">Family</b></div></li>
+            <li><div><span>Kitchen board on the iPad</span><i></i><b>free</b></div></li>
+            <li><div><span>Sticky notes for the family</span><i></i><b>free</b></div></li>
+            <li><div><span>Widgets and Live Activity</span><i></i><b>free</b></div></li>
+            <li><div><span>Notifications for parents</span><i></i><b>free</b></div><p>When a screen unlocks, or a routine isn't finished.</p></li>
+          </ul>
+        </div>
+        <svg class="kaart-rand onder" viewBox="0 0 480 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H480L470 14L460 0L450 14L440 0L430 14L420 0L410 14L400 0L390 14L380 0L370 14L360 0L350 14L340 0L330 14L320 0L310 14L300 0L290 14L280 0L270 14L260 0L250 14L240 0L230 14L220 0L210 14L200 0L190 14L180 0L170 14L160 0L150 14L140 0L130 14L120 0L110 14L100 0L90 14L80 0L70 14L60 0L50 14L40 0L30 14L20 0L10 14L0 0Z"/></svg>
+      </div>
+    </section>
+
+    <section class="sectie prijs" id="prijs">
+      <div class="ticket reveal">
+        <div class="ticket-hoofd">
+          <h2>Schakelbord Family</h2>
+          <ul>
+            <li>More than one child</li>
+            <li>Bonus tasks for extra screen time</li>
+            <li>Photo as proof</li>
+            <li>Shared through Family Sharing</li>
+          </ul>
+        </div>
+        <div class="ticket-strook">
+          <p class="ticket-prijs">€3.99</p>
+          <p class="ticket-per">a month, or €34.99 a year</p>
+          <p class="ticket-proef">First two weeks free</p>
+        </div>
+      </div>
+      <p class="prijs-noot reveal">Without a subscription Schakelbord is free with one child. If you stop Family, everything you set up keeps working. Prices may differ per country.</p>
+    </section>
+
+    <section class="sectie vragen" id="vragen">
+      <h2 class="reveal">Good to know</h2>
+      <div class="vragen-tekst reveal">
+        <p><b>What do I need?</b> An iPhone or iPad with iOS or iPadOS 27 or later, for everyone who joins.</p>
+        <p><b>Does the lock work on every device?</b> The lock uses Apple's Screen Time and needs a child account in Family Sharing on your child's device. Without a child account the routines, the overview and the kitchen board still work. The app explains how to set up a child's device.</p>
+        <p><b>Does my child have to wait for my approval?</b> Not by default: a switch counts right away. You can ask for approval first on a single switch, and after you turn a switch back off, the next try waits for a parent.</p>
+        <p><b>What if I have no time to check?</b> You get a notification as soon as your child's screen unlocks, and when the morning routine isn't finished by the end of the morning.</p>
+        <p><b>What does Schakelbord see of my child?</b> No ads and no tracking. The apps you choose for the lock stay on your child's device. A photo as proof is kept for 7 days. It's all in the <a href="../privacy/en/">privacy policy</a>.</p>
+        <p><b>Does it work offline?</b> Yes. The lock works on the device itself. Once there is a connection again, the others see what was turned on.</p>
+        <p><b>How does the rest of the family join?</b> In the Parent tab, choose Add device. The other device scans the QR code or types in the code.</p>
+        <p><b>Is there a version for Android or Windows?</b> No. Schakelbord is for iPhone and iPad.</p>
+        <p><b>What happens when I stop?</b> If you stop the subscription, everything you set up keeps working. You delete your account or the whole family in the app, under Parent and then Account.</p>
+        <p><b>Question, problem or idea?</b> See the <a href="../support/en/">support page</a> or email <a href="mailto:schakelbord@jal.ink">schakelbord@jal.ink</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="voet">
+    <div class="voet-grid">
+      <div class="voet-oproep">
+        <h2>Tomorrow morning, the first switch.</h2>
+        <span class="btn btn-light"><svg width="20" height="20" aria-hidden="true"><use href="#apple"/></svg>Coming soon to the App Store</span>
+      </div>
+      <nav class="voet-menu" aria-label="More">
+        <a href="../support/en/">Support</a>
+        <a href="../privacy/en/">Privacy policy</a>
+        <a href="mailto:schakelbord@jal.ink">schakelbord@jal.ink</a>
+        <a href="/">More apps by Eran Jalink</a>
+        <a href="../" lang="nl" hreflang="nl">Nederlands</a>
+      </nav>
+    </div>
+    <p class="voet-naam" aria-hidden="true">Schakelbord</p>
+    <p class="voet-klein">© 2026 Eran Jalink</p>
+  </footer>
+
+  <script src="../main.js?v=2" defer></script>
+</body>
+</html>
