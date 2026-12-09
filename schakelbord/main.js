@@ -6,17 +6,22 @@
   const opnieuw = document.getElementById('opnieuw');
   const thema = document.querySelector('meta[name="theme-color"]');
 
+  const engels = document.documentElement.lang === 'en';
+  const tekst = engels
+    ? { van: 'of', en: 'and', nog: 'Still to do' }
+    : { van: 'van', en: 'en', nog: 'Eerst nog' };
+
   const opsomming = (namen) =>
-    namen.length < 2 ? namen.join('') : `${namen.slice(0, -1).join(', ')} en ${namen.at(-1)}`;
+    namen.length < 2 ? namen.join('') : `${namen.slice(0, -1).join(', ')} ${tekst.en} ${namen.at(-1)}`;
 
   function werkBij() {
     const open = schakelaars.filter((s) => !s.checked);
     const klaar = schakelaars.length - open.length;
-    telling.textContent = `${klaar} van ${schakelaars.length}`;
+    telling.textContent = `${klaar} ${tekst.van} ${schakelaars.length}`;
     balk.style.width = `${(klaar / schakelaars.length) * 100}%`;
     if (open.length) {
       const namen = open.map((s) => s.closest('label').querySelector('span').textContent.toLowerCase());
-      rest.textContent = `Eerst nog: ${opsomming(namen)}.`;
+      rest.textContent = `${tekst.nog}: ${opsomming(namen)}.`;
     }
     if (thema) thema.content = open.length ? '#241E3A' : '#6C4FD8';
   }

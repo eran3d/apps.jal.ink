@@ -332,7 +332,11 @@ a.btn:active { transform: scale(.97); }
   .voet-oproep h2 { margin-bottom: 28px; }
 }
 
+@media (max-width: 479px) {
+  .nav-links a:nth-child(n+2) { display: none; }
+}
 @media (max-width: 359px) {
   .nav-links { display: none; }
   .btn { padding: 0 20px; font-size: 16px; }
+  h2 { font-size: 30px; }
 }
