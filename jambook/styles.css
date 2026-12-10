@@ -201,6 +201,7 @@ h2 { font-size: var(--s-kop); }
 .beeld[hidden] { display: none; }
 .beeld:focus-visible { outline-offset: -3px; border-radius: 0 0 var(--ronding) var(--ronding); }
 .js .beeld { animation: beeld-in 420ms var(--rustig) both; }
+@keyframes zaal { from { transform: scale(1); } to { transform: scale(1.07) translateX(-1.2%); } }
 @keyframes beeld-in { from { opacity: 0; transform: translateY(10px); } }
 
 /* Schrijf */
@@ -301,7 +302,10 @@ h2 { font-size: var(--s-kop); }
 .rail button[aria-current="true"]::after { background: var(--s-akkoord); inset: 0 6px; }
 
 /* ============ Zo schrijf je een nummer ============ */
-.schrijven-kolom { max-width: 600px; margin-left: calc((100% - 600px) * .27); }
+.schrijven-rij { display: grid; grid-template-columns: minmax(0, 600px) minmax(0, 1fr); gap: clamp(32px, 4.4vw, 64px); align-items: start; margin-left: calc((100% - 600px) * .27); }
+.schrijven-kolom { max-width: 600px; }
+.schrijven-beeld { margin: 0; position: sticky; top: 9svh; justify-self: end; width: 100%; max-width: 440px; }
+.schrijven-beeld img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--ronding); }
 .schrijven h2 { margin-bottom: 64px; }
 .beurt + .beurt { margin-top: 96px; }
 .beurt-zin { font: 600 var(--s-tussen)/1.15 var(--kop); letter-spacing: -0.02em; }
@@ -374,7 +378,9 @@ label.optie { cursor: pointer; }
 .sheet-start { margin-top: 20px; font-size: var(--s-klein); color: var(--zacht); }
 
 /* ============ Podium ============ */
-.podium { margin-top: clamp(96px, 13vw, 200px); background: #12111A; color: #F6F5FA; padding: clamp(72px, 9vw, 140px) var(--marge) 0; overflow: hidden; }
+.podium { margin-top: clamp(96px, 13vw, 200px); background: #12111A; color: #F6F5FA; padding: 0 var(--marge); overflow: hidden; }
+.podium-zaal { margin: 0 calc(-1 * var(--marge)) clamp(64px, 8vw, 120px); height: clamp(260px, 42vw, 640px); background: #000; overflow: hidden; }
+.podium-zaal img, .podium-zaal video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 60% 62%; }
 .podium-grid { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 96px); align-items: start; }
 .podium-tekst { padding-bottom: clamp(72px, 9vw, 140px); }
 .podium h2 { max-width: 14ch; }
@@ -528,6 +534,7 @@ label.optie { cursor: pointer; }
 .voet p:last-child { text-align: right; }
 
 /* ============ Beweging ============ */
+.js .podium-zaal img { animation: zaal 26s ease-in-out infinite alternate; }
 .js .toon { opacity: 0; transform: translateY(24px); transition: opacity 700ms var(--rustig), transform 800ms var(--rustig); transition-delay: calc(var(--v, 0) * 80ms); }
 .js .toon.in { opacity: 1; transform: none; }
 .js .zak-beeld img.toon { transform: translateY(70px); }
@@ -540,6 +547,7 @@ label.optie { cursor: pointer; }
   *, *::before, *::after { transition-duration: 1ms !important; transition-delay: 0ms !important; animation-duration: 1ms !important; animation-delay: 0ms !important; }
   .js .toon, .js .zak-beeld img.toon, .js .demo.toon { opacity: 1; transform: none; }
   .js .staven i { transform: none; }
+  .js .podium-zaal img { animation: none; }
 }
 
 /* ============ Smal ============ */
@@ -553,7 +561,11 @@ label.optie { cursor: pointer; }
   .nav { display: none; }
   .werk-beeld { height: min(72svh, 560px); }
 
-  .schrijven-kolom, .tabblok { margin-left: 0; }
+  .schrijven-rij, .tabblok { margin-left: 0; }
+  .schrijven-rij { grid-template-columns: minmax(0, 1fr); }
+  .schrijven-kolom { max-width: none; }
+  .schrijven-beeld { position: static; justify-self: stretch; max-width: none; }
+  .schrijven-beeld img { aspect-ratio: 3 / 2; object-position: 50% 45%; }
   .schrijven h2 { margin-bottom: 44px; }
   .beurt + .beurt { margin-top: 72px; }
   .antwoord, .beurt-noot { margin-left: 0; }
