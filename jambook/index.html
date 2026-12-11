@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="nl" data-stand="schrijf">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>JamBook: je songboek voor iPad en iPhone</title>
+  <meta name="description" content="JamBook is een songboek voor iPad en iPhone. Je schrijft een nummer één keer, met akkoorden boven de lettergreep, en hetzelfde blad is je werkversie, je print en je scherm op het podium.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FCFAF6">
+  <meta property="og:title" content="JamBook: schrijf het, print het, speel het">
+  <meta property="og:description" content="Een songboek voor iPad en iPhone. Eén blad in drie standen: Schrijf, Sheet en Podium.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://apps.jal.ink/jambook/">
+  <meta property="og:image" content="https://apps.jal.ink/jambook/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="nl" href="https://apps.jal.ink/jambook/">
+  <link rel="alternate" hreflang="en" href="https://apps.jal.ink/jambook/en/">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="fonts/BricolageGrotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="apple" viewBox="0 0 24 24"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.200-1.800-3.100-2-3.700-2-1.600-.2-3.100.9-3.900.9-.8 0-2-.9-3.400-.9-1.700 0-3.300 1-4.200 2.600-1.800 3.100-.5 7.700 1.300 10.200.9 1.200 1.900 2.600 3.200 2.600 1.300-.1 1.800-.8 3.300-.8s2 .8 3.400.8c1.400 0 2.300-1.300 3.100-2.500 1-1.400 1.400-2.800 1.400-2.900 0 0-2.700-1-2.700-4.100zM13.900 5c.7-.9 1.200-2 1-3.200-1 0-2.300.7-3 1.600-.7.8-1.200 2-1.100 3.100 1.200.1 2.300-.6 3.100-1.500z"/></symbol>
+      <symbol id="speel" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.800v14.400a1 1 0 0 0 1.520.850l11.500-7.200a1 1 0 0 0 0-1.700L8.520 3.950A1 1 0 0 0 7 4.800z"/></symbol>
+      <symbol id="pauze" viewBox="0 0 24 24"><path fill="currentColor" d="M6.500 4h3A1.500 1.500 0 0 1 11 5.500v13A1.500 1.500 0 0 1 9.500 20h-3A1.500 1.500 0 0 1 5 18.500v-13A1.500 1.500 0 0 1 6.500 4zm8 0h3A1.500 1.500 0 0 1 19 5.500v13a1.500 1.500 0 0 1-1.500 1.500h-3a1.500 1.500 0 0 1-1.500-1.500v-13A1.500 1.500 0 0 1 14.500 4z"/></symbol>
+    </defs>
+  </svg>
+
+  <main>
+    <!-- ================= Hero: één blad, drie standen ================= -->
+    <section class="hero" id="top">
+      <div class="hero-links">
+        <a class="merk" href="#top"><img src="img/icoon.jpg" width="40" height="40" alt=""><span>JamBook</span></a>
+        <div class="hero-tekst">
+          <h1>Schrijf, print, speel.</h1>
+          <p class="hero-sub">JamBook is een songboek voor iPad en iPhone. Je schrijft een nummer één keer, en hetzelfde blad is je werkversie, je print en je scherm op het podium.</p>
+          <div class="hero-acties">
+            <a class="knop" href="mailto:jambook@jal.ink?subject=JamBook%20b%C3%A8ta&amp;body=Hoi%20Eran%2C%0A%0Aik%20wil%20JamBook%20graag%20proberen.%20Ik%20speel%3A%20">Vraag de bèta aan</a>
+            <p class="hero-noot"><svg width="18" height="18" aria-hidden="true"><use href="#apple"/></svg>Binnenkort in de App Store. De eerste 5 nummers zijn gratis.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-rechts">
+        <nav class="nav" aria-label="Secties">
+          <a href="#schrijven">Schrijven</a>
+          <a href="#sheet">Sheet</a>
+          <a href="#podium">Podium</a>
+          <a href="#prijs">Prijs</a>
+        </nav>
+
+        <div class="werk-kolom">
+          <div class="werk" data-ui id="werk">
+            <div class="werk-balk">
+              <div class="standen" role="radiogroup" aria-label="Stand">
+                <button type="button" role="radio" aria-checked="true" data-stand="schrijf">Schrijf</button>
+                <button type="button" role="radio" aria-checked="false" data-stand="sheet">Sheet</button>
+                <button type="button" role="radio" aria-checked="false" data-stand="podium">Podium</button>
+              </div>
+              <button type="button" class="rond" id="auto" aria-pressed="false" aria-label="Automatisch scrollen starten">
+                <svg class="i-speel" width="18" height="18" aria-hidden="true"><use href="#speel"/></svg>
+                <svg class="i-pauze" width="18" height="18" aria-hidden="true"><use href="#pauze"/></svg>
+              </button>
+            </div>
+
+            <div class="werk-beeld">
+              <div class="beeld beeld-schrijf" id="beeld-schrijf" tabindex="0" aria-label="Harbour Lights in de stand Schrijf"></div>
+              <div class="beeld beeld-sheet" id="beeld-sheet" tabindex="0" aria-label="Harbour Lights in de stand Sheet" hidden></div>
+              <div class="beeld beeld-podium" id="beeld-podium" tabindex="0" aria-label="Harbour Lights in de stand Podium" hidden></div>
+            </div>
+          </div>
+          <p class="werk-hint">Probeer het: kies een stand, of zet de toonsoort een stap hoger.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Zo schrijf je een nummer ================= -->
+    <section class="sectie schrijven" id="schrijven">
+      <div class="schrijven-kolom">
+        <h2 class="toon">Zo schrijf je een nummer</h2>
+
+        <div class="beurt">
+          <p class="beurt-zin toon">Eerst plak je wat je al hebt.</p>
+          <p class="beurt-uitleg toon">Akkoorden boven de tekst zoals op tabsites, ChordPro of een .gchord-bestand. Plak hier gerust je eigen schema.</p>
+          <div class="roep toon" data-ui>
+            <label class="roep-label" for="plak">Tekst om te importeren</label>
+            <textarea id="plak" rows="7" spellcheck="false" autocapitalize="off" autocomplete="off">[Verse 1]
+Dm              Bb
+Copper morning, kettle on
+F                  C
+Radio low and the curtains drawn</textarea>
+          </div>
+          <div class="antwoord toon" data-ui>
+            <div class="concept" id="concept" aria-live="polite"></div>
+          </div>
+          <p class="beurt-noot toon" id="concept-telling">JamBook herkent secties en zet elk akkoord boven zijn lettergreep. Je kijkt het concept na voordat het in je bibliotheek komt.</p>
+        </div>
+
+        <div class="beurt">
+          <p class="beurt-zin toon">Dan typ je akkoorden in de tekst.</p>
+          <p class="beurt-uitleg toon">Een akkoord staat tussen haken in de regel zelf. Verander je de tekst, dan schuift het akkoord mee. Na een streepje zet je een aanwijzing.</p>
+          <div class="roep toon" data-ui>
+            <label class="roep-label" for="regel">Druk op [ voor een akkoord</label>
+            <input id="regel" type="text" value="[C]Boats lean over, [G|walk up]waiting on the wind" spellcheck="false" autocapitalize="off" autocomplete="off">
+          </div>
+          <div class="antwoord toon" data-ui>
+            <div class="concept" id="regel-uit" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="beurt">
+          <p class="beurt-zin toon">Tot slot tik je de riff erbij.</p>
+          <p class="beurt-uitleg toon">Kies een vakje en tik een fret. Staan er drie of meer noten boven elkaar, dan zet JamBook de naam van het akkoord erbij. Met afspelen hoor je wat je schreef.</p>
+        </div>
+      </div>
+
+      <div class="tabblok toon" data-ui id="tabblok">
+        <div class="tab-kop">
+          <p class="tab-naam">Riff · play twice</p>
+          <p class="tab-akkoord" id="tab-akkoord" aria-live="polite"></p>
+          <button type="button" class="rond rond-accent" id="tab-speel" aria-pressed="false" aria-label="Tab afspelen">
+            <svg class="i-speel" width="18" height="18" aria-hidden="true"><use href="#speel"/></svg>
+            <svg class="i-pauze" width="18" height="18" aria-hidden="true"><use href="#pauze"/></svg>
+          </button>
+        </div>
+        <div class="tab-rol">
+          <div class="tab-raster" id="tab-raster" role="grid" aria-label="Tab voor gitaar, zes snaren"></div>
+        </div>
+        <div class="fretpad" id="fretpad" role="group" aria-label="Fret">
+          <button type="button" data-fret="0">0</button>
+          <button type="button" data-fret="1">1</button>
+          <button type="button" data-fret="2">2</button>
+          <button type="button" data-fret="3">3</button>
+          <button type="button" data-fret="4">4</button>
+          <button type="button" data-fret="5">5</button>
+          <button type="button" data-fret="6">6</button>
+          <button type="button" data-fret="7">7</button>
+          <button type="button" data-fret="8">8</button>
+          <button type="button" data-fret="9">9</button>
+          <button type="button" data-fret="wis" aria-label="Wis noot">Wis</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Sheet: wat je ziet, print je ================= -->
+    <section class="sectie sheet" id="sheet">
+      <div class="sheet-kop">
+        <h2 class="toon">Wat je ziet, print je.</h2>
+        <p class="toon">Het blad op je scherm is het blad dat uit de printer komt. Kies een thema, zet er akkoorddiagrammen bij en deel het als pdf, ChordPro of .gchord.</p>
+      </div>
+
+      <div class="demo toon" id="demo">
+        <div class="demo-blad" data-ui>
+          <div class="demo-vel" id="demo-vel"></div>
+        </div>
+        <div class="demo-opties" data-ui>
+          <div class="optie optie-thema">
+            <span>Thema</span>
+            <div class="keuze" role="radiogroup" aria-label="Thema" id="opt-thema">
+              <button type="button" role="radio" aria-checked="true" data-thema="inkt">Inkt</button>
+              <button type="button" role="radio" aria-checked="false" data-thema="songbook">Songbook</button>
+              <button type="button" role="radio" aria-checked="false" data-thema="podium">Podium</button>
+              <button type="button" role="radio" aria-checked="false" data-thema="minimaal">Minimaal</button>
+            </div>
+          </div>
+          <div class="optie">
+            <span>Lettergrootte</span>
+            <div class="stap"><output id="opt-pt">15 pt</output><button type="button" data-stap="pt" data-d="-1" aria-label="Kleiner">−</button><button type="button" data-stap="pt" data-d="1" aria-label="Groter">+</button></div>
+          </div>
+          <div class="optie">
+            <span>Regelafstand</span>
+            <div class="keuze" role="radiogroup" aria-label="Regelafstand" id="opt-regel">
+              <button type="button" role="radio" aria-checked="false" data-regel="krap">Krap</button>
+              <button type="button" role="radio" aria-checked="true" data-regel="normaal">Normaal</button>
+              <button type="button" role="radio" aria-checked="false" data-regel="ruim">Ruim</button>
+            </div>
+          </div>
+          <div class="optie">
+            <span>Kolommen</span>
+            <div class="keuze" role="radiogroup" aria-label="Kolommen" id="opt-kol">
+              <button type="button" role="radio" aria-checked="true" data-kol="1">1</button>
+              <button type="button" role="radio" aria-checked="false" data-kol="2">2</button>
+            </div>
+          </div>
+          <div class="optie">
+            <span>Papier</span>
+            <div class="keuze" role="radiogroup" aria-label="Papier" id="opt-papier">
+              <button type="button" role="radio" aria-checked="true" data-papier="a4">A4</button>
+              <button type="button" role="radio" aria-checked="false" data-papier="letter">Letter</button>
+            </div>
+          </div>
+          <div class="optie">
+            <span>Toonsoort</span>
+            <div class="stap"><output id="opt-toon">Am</output><button type="button" data-stap="toon" data-d="-1" aria-label="Halve toon lager">−</button><button type="button" data-stap="toon" data-d="1" aria-label="Halve toon hoger">+</button></div>
+          </div>
+          <label class="optie"><span>Akkoorddiagrammen</span><input class="sw" type="checkbox" role="switch" id="opt-diagram" checked></label>
+          <label class="optie"><span>Notities</span><input class="sw" type="checkbox" role="switch" id="opt-notitie" checked></label>
+          <label class="optie"><span>Sectiekoppen</span><input class="sw" type="checkbox" role="switch" id="opt-koppen" checked></label>
+          <label class="optie"><span>Paginanummers</span><input class="sw" type="checkbox" role="switch" id="opt-pagina" checked></label>
+          <label class="optie"><span>H en B (Duits)</span><input class="sw" type="checkbox" role="switch" id="opt-h"></label>
+          <p class="demo-noot">De pagina laat precies zien wat er geprint wordt. De keuzes blijven bij het nummer.</p>
+        </div>
+      </div>
+      <p class="sheet-start toon">Zet een schakelaar om en het blad verandert mee, zoals in de app.</p>
+    </section>
+
+    <!-- ================= Podium ================= -->
+    <section class="podium" id="podium">
+      <div class="podium-grid">
+        <div class="podium-tekst">
+          <h2 class="toon">Alleen je nummer in beeld.</h2>
+          <div class="podium-punten">
+            <div class="toon"><h3>Groot en donker.</h3><p>Witte tekst op zwart, akkoorden in kleur, en het scherm blijft aan zolang je speelt.</p></div>
+            <div class="toon"><h3>Bladeren met je voet.</h3><p>Een tik op de zijkant, een pijltoets of een bluetooth-pedaal brengt je naar het volgende scherm.</p></div>
+            <div class="toon"><h3>Knoppen die opzij stappen.</h3><p>Ze verschijnen bij een tik: automatisch scrollen, de akkoordenstrook en de tekstgrootte. Daarna zijn ze weer weg.</p></div>
+            <div class="toon"><h3>Je ziet waar je bent.</h3><p>De rail rechts is het nummer in secties. Tik erop en je springt naar het refrein.</p></div>
+          </div>
+        </div>
+        <div class="podium-beeld toon">
+          <div class="wissel" id="wissel">
+            <img src="img/podium-ipad.jpg" width="1400" height="1867" alt="Harbour Lights op het Podium op een iPad: witte tekst op zwart, akkoorden in lila, sectienamen in oranje en de tab in groen" loading="lazy">
+            <img src="img/podium-ipad-knoppen.jpg" width="1400" height="1867" alt="Hetzelfde scherm met de knoppen in beeld: Sluit, automatisch scrollen, akkoordenstrook en tekstgrootte" loading="lazy">
+          </div>
+          <img class="podium-telefoon" src="img/podium-iphone.jpg" width="780" height="1695" alt="Het Podium op een iPhone, met dezelfde tekst en akkoorden" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Ook op je iPhone ================= -->
+    <section class="sectie zak" id="iphone">
+      <div class="zak-tekst">
+        <h2 class="toon">Ook op je iPhone.</h2>
+        <p class="toon">Voor de repetitie waar je iPad thuis ligt. Via iCloud staan dezelfde nummers en setlists erop. Schrijven doe je met dezelfde haken, het blad blijft het blad, en het Podium past zich aan het kleine scherm aan.</p>
+      </div>
+      <div class="zak-beeld">
+        <img class="toon" src="img/schrijf-iphone.jpg" width="780" height="1695" alt="De stand Schrijf op een iPhone: Harbour Lights met akkoorden boven de lettergrepen" loading="lazy">
+        <img class="toon" src="img/sheet-iphone.jpg" width="780" height="1695" alt="De stand Sheet op een iPhone: het blad met akkoorddiagrammen" loading="lazy">
+      </div>
+    </section>
+
+    <!-- ================= Zinnen met schakelaars ================= -->
+    <section class="banden" id="kan" aria-labelledby="kan-kop">
+      <h2 class="banden-kop toon" id="kan-kop">Zet aan wat je nodig hebt</h2>
+      <label class="band band-1">
+        <span class="band-zin"><span class="band-tekst">Speel vanavond een toon hoger.</span><span class="band-gevolg">Am wordt Bm, alleen in deze setlist. Je nummer blijft zoals je het schreef.</span></span>
+        <input class="sw sw-groot" type="checkbox" role="switch" checked>
+      </label>
+      <label class="band band-2">
+        <span class="band-zin"><span class="band-tekst">Noteer de B als een H.</span><span class="band-gevolg">Bb wordt B en B wordt H, op het scherm en op papier. Opgeslagen blijft wat je typte.</span></span>
+        <input class="sw sw-groot" type="checkbox" role="switch">
+      </label>
+      <label class="band band-3">
+        <span class="band-zin"><span class="band-tekst">Teken met je Pencil op het blad.</span><span class="band-gevolg">Inkt hoort bij de sectie waar je tekent en verhuist mee als de tekst verandert. In de pdf als je dat wilt.</span></span>
+        <input class="sw sw-groot" type="checkbox" role="switch" checked>
+      </label>
+      <label class="band band-4">
+        <span class="band-zin"><span class="band-tekst">Laat het blad vanzelf lopen.</span><span class="band-gevolg">Automatisch scrollen op het Podium, met een schuif voor de snelheid en een rail die je plek aanwijst.</span></span>
+        <input class="sw sw-groot" type="checkbox" role="switch">
+      </label>
+      <label class="band band-5">
+        <span class="band-zin"><span class="band-tekst">Tel elke minuut oefenen mee.</span><span class="band-gevolg">Start de timer bij een nummer. Je ziet minuten per dag, je dagen op rij en welk nummer aan de beurt is.</span></span>
+        <input class="sw sw-groot" type="checkbox" role="switch">
+      </label>
+    </section>
+
+    <!-- ================= Setlists ================= -->
+    <section class="sectie avond" id="setlists">
+      <div class="avond-kop">
+        <h2 class="toon">Een optreden, nummer voor nummer.</h2>
+        <a class="knop knop-stil toon" href="#podium">Bekijk het Podium</a>
+      </div>
+      <div class="avond-grid toon">
+        <div class="avond-tabs" role="tablist" aria-label="Setlists">
+          <button type="button" role="tab" aria-selected="true" aria-controls="set-paneel" data-set="musicon"><b>Musicon</b><span>5 nummers · 18:05</span></button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="set-paneel" data-set="repetitie"><b>Repetitie</b><span>3 nummers · 11:05</span></button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="set-paneel" data-set="kampvuur"><b>Kampvuur</b><span>4 nummers · 14:10</span></button>
+        </div>
+        <ol class="avond-lijst" id="set-paneel" role="tabpanel" aria-live="polite"></ol>
+      </div>
+      <p class="avond-noot toon">Toonsoort en capo zet je per avond, zonder het nummer aan te raken. Pauzes en notities staan tussen de nummers, de speeltijd telt mee, en de hele set speel je achter elkaar op het Podium.</p>
+    </section>
+
+    <!-- ================= Oefenen ================= -->
+    <section class="sectie oefen" id="oefenen">
+      <div class="oefen-tekst">
+        <h2 class="toon">Weet wat je oefent.</h2>
+        <p class="toon">Start de timer vanuit een nummer en schrijf na afloop op wat je opviel. JamBook houdt de week bij en stelt voor welk nummer aan de beurt is.</p>
+        <p class="toon oefen-fase">Elk nummer heeft een fase: Wil ik spelen, Aan het leren, Bijschaven of Klaar. Zo zie je in je bibliotheek in één blik wat podiumklaar is.</p>
+      </div>
+      <div class="oefen-paneel toon" data-ui>
+        <div class="oefen-blok">
+          <p class="oefen-kop">Pak dit als volgende op</p>
+          <p class="oefen-nummer">Copper Morning</p>
+          <p class="oefen-reden">Nog aan het leren, en nog niet geoefend.</p>
+          <span class="oefen-knop">Open en begin</span>
+        </div>
+        <div class="oefen-blok">
+          <p class="oefen-kop">Deze week</p>
+          <p class="oefen-totaal">2 u 5 min <span>· 5 dagen op rij</span></p>
+          <div class="staven" role="img" aria-label="Minuten per dag: vrijdag 20, zaterdag 0, zondag 35, maandag 15, dinsdag 10, woensdag 25, donderdag 20">
+            <div style="--m:20"><i></i><span>vr</span></div>
+            <div style="--m:0"><i></i><span>za</span></div>
+            <div style="--m:35"><i></i><span>zo</span></div>
+            <div style="--m:15"><i></i><span>ma</span></div>
+            <div style="--m:10"><i></i><span>di</span></div>
+            <div style="--m:25"><i></i><span>wo</span></div>
+            <div class="nu" style="--m:20"><i></i><span>do</span></div>
+          </div>
+        </div>
+        <div class="oefen-blok">
+          <p class="oefen-kop">Recente sessies</p>
+          <p class="oefen-sessie"><span><b>Harbour Lights</b>Vandaag · “solo still rushing”</span><em>20 min</em></p>
+          <p class="oefen-sessie"><span><b>Slow Train Home</b>Gisteren</span><em>25 min</em></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Prijs ================= -->
+    <section class="sectie prijs" id="prijs">
+      <table class="plannen">
+        <caption class="sr">Gratis en Pro vergeleken</caption>
+        <thead>
+          <tr>
+            <th scope="col"><h2>Gratis of Pro</h2></th>
+            <th scope="col"><b>Gratis</b><span>€ 0</span></th>
+            <th scope="col" class="pro"><b>Pro</b><span>€ 9,99 <small>eenmalig, geen abonnement</small></span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Nummers</th><td>5</td><td class="pro">Onbeperkt</td></tr>
+          <tr><th scope="row">Schrijf, Sheet en Podium</th><td>Alles</td><td class="pro">Alles</td></tr>
+          <tr><th scope="row">Tabs, diagrammen en slagpatronen</th><td>Inbegrepen</td><td class="pro">Inbegrepen</td></tr>
+          <tr><th scope="row">Setlists en oefenen</th><td>Inbegrepen</td><td class="pro">Inbegrepen</td></tr>
+          <tr><th scope="row">Pdf, afdrukken en delen</th><td>Inbegrepen</td><td class="pro">Inbegrepen</td></tr>
+          <tr><th scope="row">Reclame of account</th><td>Geen</td><td class="pro">Geen</td></tr>
+        </tbody>
+      </table>
+      <p class="prijs-noot">Gratis heeft plek voor 5 nummers. Pro haalt die grens weg; de rest is hetzelfde. Nummers die je al hebt, gaan nooit op slot.</p>
+    </section>
+
+    <!-- ================= Vragen ================= -->
+    <section class="sectie vragen" id="vragen">
+      <h2>Goed om te weten</h2>
+      <div class="tegels">
+        <details name="vraag" open>
+          <summary>Wat heb ik nodig?</summary>
+          <p>Een iPhone of iPad met iOS of iPadOS 26 of nieuwer. Een toetsenbord, een Apple Pencil en een bluetooth-pedaal werken mee als je ze hebt, maar hoeven niet.</p>
+        </details>
+        <details name="vraag">
+          <summary>Voor welke instrumenten is het?</summary>
+          <p>Gitaar, bas, ukelele en piano. Elk instrument heeft zijn eigen akkoorddiagrammen, en bij een nummer bewaar je per instrument een capo en een stemming, ook een eigen stemming.</p>
+        </details>
+        <details name="vraag">
+          <summary>Kan ik mijn bestaande nummers meenemen?</summary>
+          <p>Ja. Plak een schema met akkoorden boven de tekst, of open een ChordPro- of .gchord-bestand. Vanuit Safari of een andere app stuur je een pagina of link via het deelmenu naar JamBook. Je kijkt elk concept na voordat het wordt bewaard.</p>
+        </details>
+        <details name="vraag">
+          <summary>Waar staan mijn nummers?</summary>
+          <p>Op je eigen toestel en in je eigen iCloud, zodat je iPad en iPhone dezelfde bibliotheek hebben. Er is geen account bij JamBook, geen server van JamBook en geen tracking.</p>
+        </details>
+        <details name="vraag">
+          <summary>Werkt het zonder internet?</summary>
+          <p>Ja. Schrijven, printen, oefenen en spelen werken zonder verbinding. Alleen een link die je bij een nummer bewaart, heeft internet nodig om te openen.</p>
+        </details>
+        <details name="vraag">
+          <summary>Hoe deel ik een nummer met mijn band?</summary>
+          <p>Als pdf om te printen, als ChordPro voor wie een andere app gebruikt, of als .gchord-bestand voor een bandlid met JamBook. Afdrukken kan direct vanuit de stand Sheet.</p>
+        </details>
+        <details name="vraag">
+          <summary>Wat kost Pro, en is het een abonnement?</summary>
+          <p>Pro kost € 9,99, één keer, als aankoop in de app. Geen abonnement. Het enige verschil met gratis is het aantal nummers: 5 of onbeperkt.</p>
+        </details>
+        <details name="vraag">
+          <summary>Is er een versie voor Mac of Android?</summary>
+          <p>Nee. JamBook is er voor iPhone en iPad.</p>
+        </details>
+        <details name="vraag">
+          <summary>Vraag, probleem of idee?</summary>
+          <p>Kijk op de <a href="support/">supportpagina</a> of mail naar <a href="mailto:jambook@jal.ink">jambook@jal.ink</a>. JamBook wordt door één persoon gemaakt, dus je krijgt antwoord van de maker zelf. Een schermfoto erbij helpt.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ================= Eerste stap, al open ================= -->
+    <section class="slot" id="begin">
+      <div class="slot-grid">
+        <div class="slot-tekst">
+          <h2>Begin met één nummer.</h2>
+          <p>JamBook staat binnenkort in de App Store. Vul de titel van je eerste nummer in en vraag de bèta aan; je krijgt een uitnodiging voor TestFlight.</p>
+        </div>
+        <form class="nieuw" data-ui id="nieuw" action="mailto:jambook@jal.ink" method="get">
+          <p class="nieuw-kop">Nieuw nummer</p>
+          <label class="nieuw-veld"><span>Titel</span><input type="text" id="nieuw-titel" value="Harbour Lights" autocomplete="off" maxlength="80"></label>
+          <div class="nieuw-veld">
+            <span id="nieuw-instr-label">Instrument</span>
+            <div class="keuze" role="radiogroup" aria-labelledby="nieuw-instr-label" id="nieuw-instr">
+              <button type="button" role="radio" aria-checked="true">Gitaar</button>
+              <button type="button" role="radio" aria-checked="false">Ukelele</button>
+              <button type="button" role="radio" aria-checked="false">Bas</button>
+              <button type="button" role="radio" aria-checked="false">Piano</button>
+            </div>
+          </div>
+          <a class="knop knop-vol" id="nieuw-knop" href="mailto:jambook@jal.ink?subject=JamBook%20b%C3%A8ta">Vraag de bèta aan</a>
+          <p class="nieuw-noot">Opent een mail naar jambook@jal.ink met je titel erin.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="voet">
+    <p>JamBook, een songboek voor iPad en iPhone</p>
+    <nav aria-label="Meer">
+      <a href="mailto:jambook@jal.ink">jambook@jal.ink</a>
+      <a href="support/">Support</a>
+      <a href="privacy/">Privacybeleid</a>
+      <a href="/">Meer apps van Eran Jalink</a>
+      <a href="en/" lang="en" hreflang="en">English</a>
+    </nav>
+    <p>© 2026 Eran Jalink</p>
+  </footer>
+
+  <script src="main.js?v=2" defer></script>
+</body>
+</html>
