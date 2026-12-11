@@ -3,6 +3,8 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const rustig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const EN = document.documentElement.lang === 'en';
+  const t = (nl, en) => (EN ? en : nl);
 
   /* ---------- Muziek: akkoorden lezen, transponeren, noteren ---------- */
   const KRUIS = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
@@ -41,9 +43,9 @@
     titel: 'Harbour Lights', artiest: 'The Tidewalkers', tempo: 92,
     secties: [
       { label: 'Verse 1', regels: ['[Am]Low tide pulls the [F]morning in', '[C]Boats lean over, [G|walk up]waiting on the wind'] },
-      { label: 'Refrein', notitie: 'Bass: stop on 4, back in on the pickup', slag: 'D-du-udu', regels: ['[F]Hold on, [C]harbour lights', '[G]Carry me [Am]home tonight'] },
+      { label: t('Refrein', 'Chorus'), notitie: 'Bass: stop on 4, back in on the pickup', slag: 'D-du-udu', regels: ['[F]Hold on, [C]harbour lights', '[G]Carry me [Am]home tonight'] },
       { label: 'Verse 2', regels: ['[Am]Salt on the rope and [F]rust on the chain', "[C]Somebody's whistling [G]through the rain"] },
-      { label: 'Instrumentaal', tab: { naam: 'Riff · play twice', noten: [[4, 0, 1], [3, 2, 3], [2, 2, 5], [1, 1, 7], [2, 2, 9], [3, 2, 11], [4, 0, 13]] } },
+      { label: t('Instrumentaal', 'Instrumental'), tab: { naam: 'Riff · play twice', noten: [[4, 0, 1], [3, 2, 3], [2, 2, 5], [1, 1, 7], [2, 2, 9], [3, 2, 11], [4, 0, 13]] } },
       { label: 'Bridge', regels: ['[Dm7]Every lamp along the [Cmaj7]quay is a [N.C.]promise that somebody kept for me, and the [E7]tide comes round a[Am]gain'] },
     ],
   };
@@ -165,10 +167,10 @@
   function tekenSchrijf(el, st) {
     el.innerHTML = `<p class="s-titel">${NUMMER.titel}</p><p class="s-artiest">${NUMMER.artiest}</p>
       <div class="chips">
-        <span class="chip chip-knop"><span>Toonsoort</span><b>${toonsoortNaam(st)}</b>${stapKnoppen('toon', 'Halve toon lager', 'Halve toon hoger')}</span>
-        <span class="chip chip-knop"><span>Capo</span><b>${st.capo}</b>${stapKnoppen('capo', 'Capo lager', 'Capo hoger')}</span>
+        <span class="chip chip-knop"><span>${t('Toonsoort', 'Key')}</span><b>${toonsoortNaam(st)}</b>${stapKnoppen('toon', t('Halve toon lager', 'Half step down'), t('Halve toon hoger', 'Half step up'))}</span>
+        <span class="chip chip-knop"><span>Capo</span><b>${st.capo}</b>${stapKnoppen('capo', t('Capo lager', 'Capo down'), t('Capo hoger', 'Capo up'))}</span>
         <span class="chip"><span>Tempo</span><b>${NUMMER.tempo}</b></span>
-        <span class="chip">Gitaar</span>
+        <span class="chip">${t('Gitaar', 'Guitar')}</span>
       </div>${sectiesHTML(st, 'schrijf')}`;
   }
   function tekenSheet(el, st, opt = {}) {
@@ -226,7 +228,7 @@
   }
   function bouwRail() {
     const secties = $$('.vel-sectie', beelden.podium);
-    rail.innerHTML = secties.map((s) => `<button type="button" aria-label="Spring naar ${esc(s.dataset.sectie)}"></button>`).join('');
+    rail.innerHTML = secties.map((s) => `<button type="button" aria-label="${t('Spring naar', 'Jump to')} ${esc(s.dataset.sectie)}"></button>`).join('');
     $$('button', rail).forEach((b, i) => {
       b.style.setProperty('--deel', Math.max(1, secties[i].offsetHeight || 1));
       b.addEventListener('click', () => { beelden.podium.scrollTop = pos = secties[i].offsetTop - 8; });
@@ -269,7 +271,7 @@
   function zetAuto(aan) {
     loopt = aan;
     autoKnop.setAttribute('aria-pressed', aan);
-    autoKnop.setAttribute('aria-label', aan ? 'Automatisch scrollen stoppen' : 'Automatisch scrollen starten');
+    autoKnop.setAttribute('aria-label', aan ? t('Automatisch scrollen stoppen', 'Stop auto-scroll') : t('Automatisch scrollen starten', 'Start auto-scroll'));
     if (aan) { pos = beelden.podium.scrollTop; vorige = performance.now(); requestAnimationFrame(stap); }
   }
   autoKnop.addEventListener('click', () => zetAuto(!loopt));
@@ -323,7 +325,7 @@
       if (!r.trim()) continue;
       const kop = !isAkkoordRegel(r) && KOPRE.exec(r);
       if (kop) { begin(kop[1]); continue; }
-      if (!nu) begin('Couplet');
+      if (!nu) begin(t('Couplet', 'Verse'));
       if (isAkkoordRegel(r)) {
         const v = regels[i + 1];
         if (v !== undefined && v.trim() && !isAkkoordRegel(v) && !KOPRE.test(v)) { nu.regels.push(voegSamen(r, v)); i++; }
@@ -339,13 +341,16 @@
     const secties = leesPlak(plak.value);
     const akkoorden = secties.flatMap((s) => s.regels.flatMap((r) => leesRegel(r).filter((d) => d.ak)));
     if (!akkoorden.length) {
-      concept.innerHTML = '<p class="concept-leeg">Hier zijn geen akkoorden in gevonden. Plak een schema met de akkoorden boven de tekst, of met [Am] in de regel.</p>';
+      concept.innerHTML = `<p class="concept-leeg">${t('Hier zijn geen akkoorden in gevonden. Plak een schema met de akkoorden boven de tekst, of met [Am] in de regel.', 'No chords found here. Paste a chart with the chords above the lyrics, or with [Am] inside the line.')}</p>`;
       telling.textContent = telTekst;
       return;
     }
     concept.innerHTML = secties.map((s) => `<p class="s-label">${esc(s.label)}</p>${s.regels.map((r) => regelHTML(r, geenTransponering)).join('')}`).join('');
     const regels = secties.reduce((n, s) => n + s.regels.length, 0);
-    telling.textContent = `Herkend: ${secties.length} ${secties.length === 1 ? 'sectie' : 'secties'}, ${regels} ${regels === 1 ? 'regel' : 'regels'} en ${akkoorden.length} ${akkoorden.length === 1 ? 'akkoord' : 'akkoorden'}. Je kijkt het concept na voordat het in je bibliotheek komt.`;
+    const tel = (n, een, meer) => `${n} ${n === 1 ? een : meer}`;
+    telling.textContent = EN
+      ? `Recognised: ${tel(secties.length, 'section', 'sections')}, ${tel(regels, 'line', 'lines')} and ${tel(akkoorden.length, 'chord', 'chords')}. You review the draft before it goes into your library.`
+      : `Herkend: ${tel(secties.length, 'sectie', 'secties')}, ${tel(regels, 'regel', 'regels')} en ${tel(akkoorden.length, 'akkoord', 'akkoorden')}. Je kijkt het concept na voordat het in je bibliotheek komt.`;
   }
   plak.addEventListener('input', tekenConcept);
   tekenConcept();
@@ -354,7 +359,7 @@
   const tekenRegel = () => {
     regelUit.innerHTML = regel.value.trim()
       ? `<p class="s-label">Verse 1</p>${regelHTML(regel.value, geenTransponering)}`
-      : '<p class="concept-leeg">Typ een regel tekst. Met [ begin je een akkoord.</p>';
+      : `<p class="concept-leeg">${t('Typ een regel tekst. Met [ begin je een akkoord.', 'Type a line of lyrics. [ starts a chord.')}</p>`;
   };
   regel.addEventListener('input', tekenRegel);
   tekenRegel();
@@ -373,7 +378,7 @@
     `<span class="tab-snaar" aria-hidden="true">${naam}</span>` + Array.from({ length: KOL }, (_, c) =>
       `<button type="button" class="tab-cel" role="gridcell" data-s="${s}" data-c="${c}" tabindex="-1"></button>`).join('')).join('') + '<i class="tab-kop-lijn"></i>';
   const cel = (s, c) => $(`.tab-cel[data-s="${s}"][data-c="${c}"]`, raster);
-  const SNAARNAAM = ['hoge e', 'B', 'G', 'D', 'A', 'lage E'];
+  const SNAARNAAM = [t('hoge e', 'high e'), 'B', 'G', 'D', 'A', t('lage E', 'low E')];
 
   const FORMULES = [['', [0, 4, 7]], ['m', [0, 3, 7]], ['7', [0, 4, 7, 10]], ['m7', [0, 3, 7, 10]], ['maj7', [0, 4, 7, 11]], ['sus4', [0, 5, 7]], ['sus2', [0, 2, 7]], ['dim', [0, 3, 6]], ['5', [0, 7]]];
   function herken(c) {
@@ -397,7 +402,7 @@
       const hier = s === gekozen.s && c === gekozen.c;
       b.setAttribute('aria-selected', hier);
       b.tabIndex = hier ? 0 : -1;
-      b.setAttribute('aria-label', `${SNAARNAAM[s]}, positie ${c + 1}${f === undefined ? '' : `, fret ${f}`}`);
+      b.setAttribute('aria-label', `${SNAARNAAM[s]}, ${t('positie', 'position')} ${c + 1}${f === undefined ? '' : `, fret ${f}`}`);
     });
     let naam = herken(gekozen.c);
     for (let c = KOL - 1; c >= 0 && !naam; c--) naam = herken(c);
@@ -461,14 +466,14 @@
     raster.classList.remove('speelt');
     $$('.klinkt', raster).forEach((b) => b.classList.remove('klinkt'));
     tabSpeel.setAttribute('aria-pressed', 'false');
-    tabSpeel.setAttribute('aria-label', 'Tab afspelen');
+    tabSpeel.setAttribute('aria-label', t('Tab afspelen', 'Play tab'));
   }
   function speelTab() {
     const tel = 60 / NUMMER.tempo / 2;
     const lijn = $('.tab-kop-lijn', raster);
     raster.classList.add('speelt');
     tabSpeel.setAttribute('aria-pressed', 'true');
-    tabSpeel.setAttribute('aria-label', 'Stop afspelen');
+    tabSpeel.setAttribute('aria-label', t('Stop afspelen', 'Stop playing'));
     for (let c = 0; c < KOL; c++) {
       speelTimers.push(setTimeout(() => {
         const eerste = cel(0, c);
@@ -555,15 +560,16 @@
   }
 
   /* ---------- Setlists ---------- */
+  const vanavond = (x) => t(`${x} vanavond`, `${x} tonight`);
   const SETS = {
-    musicon: [['3:30', 'Harbour Lights', 'The Tidewalkers', 'Am', '→ Bm vanavond'], ['3:40', 'Paper Boats', 'June Avery', 'G'], ['3:55', 'Slow Train Home', 'Marlow & Finch', 'E', 'Capo 2 vanavond'], ['pauze'], ['3:15', 'Windowsill', 'June Avery', 'C'], ['3:45', 'Copper Morning', 'The Tidewalkers', 'Dm', '→ Em vanavond']],
-    repetitie: [['3:30', 'Harbour Lights', 'The Tidewalkers', 'Am'], ['3:55', 'Slow Train Home', 'Marlow & Finch', 'E'], ['3:40', 'Paper Boats', 'June Avery', 'G', 'Geen capo vanavond']],
-    kampvuur: [['3:15', 'Windowsill', 'June Avery', 'C'], ['3:40', 'Paper Boats', 'June Avery', 'G', '→ A vanavond'], ['3:45', 'Copper Morning', 'The Tidewalkers', 'Dm'], ['3:30', 'Harbour Lights', 'The Tidewalkers', 'Am', 'Capo 2 vanavond']],
+    musicon: [['3:30', 'Harbour Lights', 'The Tidewalkers', 'Am', vanavond('→ Bm')], ['3:40', 'Paper Boats', 'June Avery', 'G'], ['3:55', 'Slow Train Home', 'Marlow & Finch', 'E', vanavond('Capo 2')], ['pauze'], ['3:15', 'Windowsill', 'June Avery', 'C'], ['3:45', 'Copper Morning', 'The Tidewalkers', 'Dm', vanavond('→ Em')]],
+    repetitie: [['3:30', 'Harbour Lights', 'The Tidewalkers', 'Am'], ['3:55', 'Slow Train Home', 'Marlow & Finch', 'E'], ['3:40', 'Paper Boats', 'June Avery', 'G', t('Geen capo vanavond', 'No capo tonight')]],
+    kampvuur: [['3:15', 'Windowsill', 'June Avery', 'C'], ['3:40', 'Paper Boats', 'June Avery', 'G', vanavond('→ A')], ['3:45', 'Copper Morning', 'The Tidewalkers', 'Dm'], ['3:30', 'Harbour Lights', 'The Tidewalkers', 'Am', vanavond('Capo 2')]],
   };
   const setPaneel = $('#set-paneel');
   const tekenSet = (naam) => {
     setPaneel.innerHTML = SETS[naam].map((r, i) => r[0] === 'pauze'
-      ? `<li class="pauze" style="--i:${i}"><span></span><span>Pauze</span></li>`
+      ? `<li class="pauze" style="--i:${i}"><span></span><span>${t('Pauze', 'Break')}</span></li>`
       : `<li style="--i:${i}"><span class="avond-tijd">${r[0]}</span><span class="avond-titel"><b>${esc(r[1])}</b><span>${esc(r[2])}</span></span><span class="avond-toon"><b>${r[3]}</b>${r[4] ? `<span>${r[4]}</span>` : ''}</span></li>`).join('');
   };
   const setTabs = $$('.avond-tabs [role="tab"]');
@@ -587,11 +593,13 @@
 
   /* ---------- Slot: de titel gaat mee de mail in ---------- */
   const nieuwTitel = $('#nieuw-titel'), nieuwKnop = $('#nieuw-knop');
-  let instrument = 'Gitaar';
+  let instrument = t('Gitaar', 'Guitar');
   const zetMail = () => {
-    const titel = nieuwTitel.value.trim() || 'nog geen titel';
-    const tekst = `Hoi Eran,\n\nik wil JamBook graag proberen. Mijn eerste nummer wordt: ${titel} (${instrument.toLowerCase()}).\n`;
-    nieuwKnop.href = `mailto:jambook@jal.ink?subject=${encodeURIComponent('JamBook bèta')}&body=${encodeURIComponent(tekst)}`;
+    const titel = nieuwTitel.value.trim() || t('nog geen titel', 'no title yet');
+    const tekst = EN
+      ? `Hi Eran,\n\nI'd like to try JamBook. My first song will be: ${titel} (${instrument.toLowerCase()}).\n`
+      : `Hoi Eran,\n\nik wil JamBook graag proberen. Mijn eerste nummer wordt: ${titel} (${instrument.toLowerCase()}).\n`;
+    nieuwKnop.href = `mailto:jambook@jal.ink?subject=${encodeURIComponent(t('JamBook bèta', 'JamBook beta'))}&body=${encodeURIComponent(tekst)}`;
   };
   keuze($('#nieuw-instr'), (k) => { instrument = k.textContent; zetMail(); });
   nieuwTitel.addEventListener('input', zetMail);
